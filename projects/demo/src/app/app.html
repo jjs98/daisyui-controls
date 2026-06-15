@@ -1,0 +1,36 @@
+<div class="w-full h-full p-8 bg-base-300">
+  <div class="flex flex-row gap-4">
+    <div class="flex-1"></div>
+    <select id="theme" name="theme" class="select" (change)="setTheme($event)">
+      @for (theme of themes(); track theme) {
+        <option [value]="theme">{{ theme }}</option>
+      }
+    </select>
+  </div>
+  <div class="flex flex-row gap-4 items-center p-8 bg-base-100">
+    <label>disabled</label>
+    <input type="checkbox" class="checkbox checkbox-primary" [(ngModel)]="disabled" />
+    <div class="w-48">
+      <duc-multiselect
+        [className]="'w-full block'"
+        [items]="items()"
+        [placeholder]="'Select options'"
+        [selectText]="'ausgewählt'"
+        [itemHeight]="64"
+        [maxHeight]="300"
+        [(selectedItems)]="selectedItems"
+        (selectionChange)="selectionChange()"
+        (selectedItemsChange)="selectedItemsChange()"
+        [disabled]="disabled()"
+      ></duc-multiselect>
+    </div>
+    <div>
+      <ul>
+        @for (item of selectedItems(); track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</div>
+<router-outlet />

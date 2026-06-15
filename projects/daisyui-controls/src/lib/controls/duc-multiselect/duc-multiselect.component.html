@@ -1,0 +1,97 @@
+<div [class]="'duc-multiselect dropdown ' + className()" [class.dropdown-open]="dropDownOpen()">
+  <input
+    type="text"
+    class="duc-multiselect-input input input-bordered w-full"
+    [placeholder]="placeholder()"
+    (click)="dropDownOpen.set(true)"
+    (input)="onInput($event)"
+    [value]="getDisplayText()"
+    [disabled]="disabled()"
+  />
+  <button
+    class="duc-multiselect-dropdown-button btn btn-ghost btn-square absolute top-0 right-0 z-10"
+    (click)="toggleDropdown()"
+    aria-label="Toggle Dropdown"
+    [disabled]="disabled()"
+  >
+    @if (dropDownOpen()) {
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    } @else {
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    }
+  </button>
+  @if (dropDownOpen()) {
+    <div
+      class="duc-dropdown-content dropdown-content bg-base-100 rounded-box z-1 w-full shadow"
+      [style.max-height.px]="maxHeight()"
+    >
+      <cdk-virtual-scroll-viewport
+        [itemSize]="itemHeight()"
+        [style.height.px]="Math.min(filteredOptions().length * itemHeight(), maxHeight())"
+        class="w-full"
+      >
+        <div
+          *cdkVirtualFor="let option of filteredOptions(); let i = index; trackBy: trackByFn"
+          class="duc-drowndown-item option-item hover:bg-base-200 mx-2 flex cursor-pointer items-center gap-2 rounded p-2 text-sm"
+          [style.height.px]="itemHeight()"
+          role="option"
+          tabindex="0"
+          [attr.aria-selected]="isSelected(option)"
+          (click)="selectItem(option)"
+          (keydown)="onKeyDown($event)"
+          (keyup.enter)="selectItem(option)"
+          (keyup.space)="selectItem(option)"
+        >
+          @if (isSelected(option)) {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+            </svg>
+          } @else {
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+            </svg>
+          }
+          <span class="option-text">{{ option }}</span>
+        </div>
+      </cdk-virtual-scroll-viewport>
+    </div>
+  }
+</div>

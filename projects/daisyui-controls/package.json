@@ -1,0 +1,25 @@
+{
+  "name": "daisyui-controls",
+  "version": "0.0.1",
+  "author": {
+    "name": "jjs98"
+  },
+  "repository": {
+    "url": "https://github.com/jjs98/daisyui-controls"
+  },
+  "keywords": [
+    "angular",
+    "controls",
+    "daisyui",
+    "tailwindcss"
+  ],
+  "license": "MIT",
+  "description": "A collection of controls styled with daisyui.",
+  "peerDependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "daisyui": "^5.5.0",
+    "tailwindcss": "^4.2.0"
+  },
+  "sideEffects": false
+}
